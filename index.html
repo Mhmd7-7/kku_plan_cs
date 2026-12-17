@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخطة الدراسية – علوم الحاسب (مجال الذكاء الاصطناعي) | جامعة الملك خالد</title>
+<meta name="description" content="الخطة الدراسية لمجال الذكاء الاصطناعي – قسم علوم الحاسب، كلية علوم الحاسب، جامعة الملك خالد. 140 ساعة معتمدة موزعة على 8 مستويات.">
 
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +30,7 @@
     --sem7:  #1a3d5c;
     --sem8:  #3d1a4a;
     --elec:  #4a3800;
-    
+
     /* Status colors */
     --status-taken-bg: #e0f2e9;
     --status-taken-border: #1e7e5e;
@@ -106,6 +108,12 @@
     background: var(--gold);
     border-color: var(--gold);
     color: var(--navy);
+    font-weight: 600;
+  }
+  .hbadge.track {
+    background: rgba(232,184,75,0.18);
+    border-color: rgba(232,184,75,0.65);
+    color: #ffe7ab;
     font-weight: 600;
   }
 
@@ -193,6 +201,7 @@
   /* ─── TABLE ─── */
   .sem-body { overflow: hidden; transition: max-height 0.35s ease; }
   .sem-card.collapsed .sem-body { display: none; }
+  .table-scroll { overflow-x: auto; }
 
   table {
     width: 100%;
@@ -244,9 +253,15 @@
     border-radius: 6px;
     white-space: normal;
     display: inline-block;
-    line-height: 1.4;
+    line-height: 1.6;
   }
   .td-prereq.none { background: #f0f0f0; color: #aaa; }
+  .prereq-code {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .prereq-type { font-weight: 700; color: #a57a35; white-space: nowrap; }
 
   /* status badges */
   .status-badge {
@@ -338,7 +353,11 @@
   }
   .elec-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
   .elec-name { font-size: 0.88rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .elec-code { font-size: 0.7rem; color: var(--text-muted); font-family: monospace; }
+  .elec-code {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: monospace;
+  }
   .elec-hr {
     background: var(--gold);
     color: white;
@@ -372,6 +391,25 @@
   .free-text { font-size: 0.9rem; font-weight: 600; color: var(--teal); }
   .free-sub  { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
+  /* ─── SUMMARY ─── */
+  .summary-card {
+    margin-top: 2rem;
+    background: var(--navy);
+    color: white;
+    border-radius: 18px;
+    padding: 1.4rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .summary-title { font-size: 1.05rem; font-weight: 700; }
+  .summary-breakdown { font-size: 0.78rem; color: rgba(255,255,255,0.68); margin-top: 0.35rem; }
+  .summary-chips { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; }
+  .summary-chip { background: rgba(255,255,255,0.12); border-radius: 30px; padding: 0.3rem 1rem; }
+  .summary-chip.total { background: var(--gold); color: var(--navy); font-weight: 700; }
+
   /* ─── FOOTER ─── */
   .page-footer {
     text-align: center;
@@ -380,6 +418,7 @@
     color: var(--text-muted);
     border-top: 1px solid #dde4eb;
     margin-top: 1rem;
+    line-height: 1.9;
   }
 
   /* input panel style */
@@ -422,6 +461,12 @@
     line-height: 1.5;
     resize: vertical;
   }
+  .json-input::placeholder {
+    direction: rtl;
+    text-align: right;
+    color: #94a3b8;
+    opacity: 1;
+  }
   .button-group {
     display: flex;
     gap: 1rem;
@@ -434,6 +479,7 @@
     border-radius: 40px;
     font-weight: 600;
     font-family: inherit;
+    font-size: 0.88rem;
     cursor: pointer;
     transition: 0.2s;
     background: var(--navy);
@@ -466,9 +512,11 @@
   @media (max-width: 640px) {
     .sem-header { padding: 0.9rem 1rem; }
     td, thead th { padding: 0.65rem 0.6rem; }
+    table { min-width: 620px; }
     .td-code { font-size: 0.7rem; }
     .stats-bar { grid-template-columns: repeat(2, 1fr); }
     .status-badge { font-size: 0.55rem; padding: 0.15rem 0.5rem; }
+    .summary-card { padding: 1.2rem 1.2rem; }
   }
 </style>
 </head>
@@ -477,13 +525,14 @@
 <div class="page-header">
   <div class="header-inner">
     <div>
-      <div class="header-title">الخطة الدراسية – علوم الحاسب</div>
+      <div class="header-title">الخطة الدراسية – علوم الحاسب – مجال الذكاء الاصطناعي</div>
       <div class="header-sub">جامعة الملك خالد | كلية علوم الحاسب | قسم علوم الحاسب</div>
       <div class="header-badges">
         <span class="hbadge gold">درجة: بكالوريوس</span>
-        <span class="hbadge">الإصدار: 10</span>
+        <span class="hbadge track">المسار: 0102013 – مجال الذكاء الاصطناعي</span>
+        <span class="hbadge">الإصدار: 1</span>
         <span class="hbadge">الفصل: 461</span>
-        <span class="hbadge">نوع الخطة: رئيسي</span>
+        <span class="hbadge">نوع الخطة: فرعي</span>
         <span class="hbadge">الجنس: كليهما</span>
         <span class="hbadge">التخصص: 010201</span>
       </div>
@@ -499,14 +548,14 @@
   <!-- لوحة إدخال JSON الديناميكية -->
   <div class="input-panel" id="inputPanel">
     <div class="panel-header" onclick="toggleInputPanel()">
-      <span>📋</span> بيانات التقدم الدراسي (JSON) 
+      <span>📋</span> بيانات التقدم الدراسي (JSON)
       <span style="font-size:0.8rem; margin-right:auto;">▼ اضغط لتوسيع/طي</span>
     </div>
     <div class="panel-content" id="panelContent">
-      <textarea id="jsonInput" class="json-input" rows="6" placeholder='أدخل مصفوفة JSON للمقررات وحالتها ...'></textarea>
+      <textarea id="jsonInput" class="json-input" rows="6" placeholder='أدخل مصفوفة JSON للمقررات وحالتها، مثال: [{"courseCode":"1311عال-3","status":"TAKEN"}]'></textarea>
       <div class="button-group">
-        <button class="btn btn-gold" onclick="applyJsonStatus()">تطبيق الحالة من JSON</button>
-        <button class="btn btn-outline" onclick="resetToDefault()">إعادة تعيين (البيانات الافتراضية)</button>
+        <button type="button" class="btn btn-gold" onclick="applyJsonStatus()">تطبيق الحالة من JSON</button>
+        <button type="button" class="btn btn-outline" onclick="resetToDefault()">إعادة تعيين (البيانات الافتراضية)</button>
       </div>
       <div class="status-legend">
         <span><span class="legend-dot" style="background: var(--status-taken-border);"></span> مكتمل (TAKEN)</span>
@@ -517,14 +566,14 @@
   </div>
 
   <div class="stats-bar" id="statsBar">
-    <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">فصول دراسية</div></div>
-    <div class="stat-card"><div class="stat-num">39</div><div class="stat-lbl">مقرر إجباري</div></div>
-    <div class="stat-card"><div class="stat-num">120</div><div class="stat-lbl">ساعات إجبارية</div></div>
-    <div class="stat-card"><div class="stat-num">18</div><div class="stat-lbl">ساعات اختيارية وحرة</div></div>
-    <div class="stat-card"><div class="stat-num">10</div><div class="stat-lbl">مقررات اختيارية متاحة</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-semesters">8</div><div class="stat-lbl">فصول دراسية</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-courses">45</div><div class="stat-lbl">مقرر إجباري</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-compulsory-hours">136</div><div class="stat-lbl">ساعة إجبارية</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-other-hours">4</div><div class="stat-lbl">ساعات اختيارية وحرة</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-electives">10</div><div class="stat-lbl">مقررات اختيارية متاحة</div></div>
   </div>
 
-  <div class="section-label">المقررات الإجبارية – المسار الرئيسي</div>
+  <div class="section-label">المقررات الإجبارية – مجال الذكاء الاصطناعي</div>
   <div id="dynamic-semesters"></div>
 
   <div class="section-label" style="margin-top:2.5rem">المجموعة الاختيارية – يختار الطالب 2 ساعة</div>
@@ -554,52 +603,33 @@
     <div style="margin-right:auto;background:#e6f4ee;color:#1b6b6b;border-radius:30px;padding:0.35rem 1rem;font-size:0.82rem;font-weight:700;white-space:nowrap">2 ساعة</div>
   </div>
 
-  <div style="margin-top:2rem;background:var(--navy);color:white;border-radius:18px;padding:1.4rem 2rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;">
-    <div style="font-size:1.05rem;font-weight:700">ملخص الساعات المعتمدة الكلي</div>
-    <div style="display:flex;flex-wrap:wrap;gap:1rem;font-size:0.85rem;">
-      <span style="background:rgba(255,255,255,0.12);border-radius:30px;padding:0.3rem 1rem">ف١: 15 | ف٢: 15 | ف٣: 18 | ف٤: 21</span>
-      <span style="background:rgba(255,255,255,0.12);border-radius:30px;padding:0.3rem 1rem">ف٥: 19 | ف٦: 9 | ف٧: 13 | ف٨: 8</span>
-      <span style="background:var(--gold);color:var(--navy);border-radius:30px;padding:0.3rem 1rem;font-weight:700">الإجمالي: 140 ساعة ✓</span>
+  <div class="summary-card">
+    <div>
+      <div class="summary-title">ملخص الساعات المعتمدة الكلي</div>
+      <div class="summary-breakdown">136 ساعة إجبارية + 2 ساعة اختيارية + 2 ساعة حرة = 140 ساعة</div>
+    </div>
+    <div class="summary-chips">
+      <span class="summary-chip">ف١: 15 | ف٢: 15 | ف٣: 18 | ف٤: 21</span>
+      <span class="summary-chip">ف٥: 19 | ف٦: 18 | ف٧: 22 | ف٨: 8</span>
+      <span class="summary-chip total">الإجمالي: 140 ساعة ✓</span>
     </div>
   </div>
 </div>
 
 <div class="page-footer">
-  جامعة الملك خالد | كلية علوم الحاسب | الخطة الدراسية الإصدار 10 | الفصل 461 | التخصص: علوم الحاسب 010201<br>
-  البيانات مطابقة بالكامل للخطة الرسمية | تحديث فوري بناءً على حالة المسارات المدخلة
+  جامعة الملك خالد | كلية علوم الحاسب | قسم علوم الحاسب | الخطة الدراسية – مجال الذكاء الاصطناعي (المسار 0102013) | الإصدار 1 | الفصل 461<br>
+  البيانات مطابقة للخطة الرسمية | تحديث فوري بناءً على حالة المقررات المدخلة
 </div>
 
 <script>
-  const defaultStatusMap = {
-    "0522نجل-5": "NOT_TAKEN", "1311عال-3": "NOT_TAKEN", "0383ريض-3": "NOT_TAKEN", "0212ثقف-2": "NOT_TAKEN",
-    "0291تطوع-2": "NOT_TAKEN", "0292نجل-2": "NOT_TAKEN", "0381ريض-3": "NOT_TAKEN", "0384ريض-3": "NOT_TAKEN",
-    "1312عال-3": "NOT_TAKEN", "2261نال-2": "NOT_TAKEN", "0221عرب-2": "NOT_TAKEN", "2222عال-2": "NOT_TAKEN",
-    "2413عال-4": "NOT_TAKEN", "2321نال-3": "NOT_TAKEN", "2321عال-3": "NOT_TAKEN", "1308فيز-3": "NOT_TAKEN",
-    "0382ريض-3": "NOT_TAKEN", "2224عال-2": "NOT_TAKEN", "2314عال-3": "NOT_TAKEN", "2461عال-4": "NOT_TAKEN",
-    "4256نال-2": "NOT_TAKEN", "2431عال-4": "NOT_TAKEN", "2341عال-3": "NOT_TAKEN", "2323عال-3": "NOT_TAKEN",
-    "1309كيم-3": "NOT_TAKEN", "3371عال-3": "NOT_TAKEN", "3362عال-3": "NOT_TAKEN", "3352عال-3": "NOT_TAKEN",
-    "3342عال-3": "NOT_TAKEN", "3251عال-2": "NOT_TAKEN", "3226عال-2": "NOT_TAKEN", "0214ثقف-2": "NOT_TAKEN",
-    "0215وطن-2": "NOT_TAKEN", "0251دار-2": "NOT_TAKEN", "0271وطن-2": "NOT_TAKEN", "0241فن-2": "NOT_TAKEN",
-    "3343عال-3": "NOT_TAKEN", "0211ثقف-2": "NOT_TAKEN", "3332عال-3": "NOT_TAKEN", "0213ثقف-2": "NOT_TAKEN",
-    "0281صحة-2": "NOT_TAKEN", "0231ثقف-2": "NOT_TAKEN", "0272وطن-2": "NOT_TAKEN", "3325عال-3": "NOT_TAKEN",
-    "4381عال-3": "NOT_TAKEN", "4342هال-3": "NOT_TAKEN", "4327عال-3": "NOT_TAKEN", "0401مهر-4": "NOT_TAKEN",
-    "4882عال-8": "NOT_TAKEN"
+  // بيانات الخطة الدراسية لمجال الذكاء الاصطناعي (المسار 0102013)
+  const planInfo = {
+    totalHours: 140,
+    compulsoryHours: 136,
+    requiredElectiveHours: 2,
+    freeHours: 2
   };
-  
-  let currentStatusMap = { ...defaultStatusMap };
-  
-  function getStatusText(status) {
-    if (status === 'TAKEN') return '✓ مكتمل';
-    if (status === 'TAKEN_NOW') return '🟡 جاري';
-    return '⏳ غير مكتمل';
-  }
-  function getStatusClass(status) {
-    if (status === 'TAKEN') return 'status-taken';
-    if (status === 'TAKEN_NOW') return 'status-now';
-    return 'status-not';
-  }
-  
-  // بيانات الفصول الثابتة
+
   const semestersData = [
     { id: "sem1", name: "الفصل الدراسي الأول", level: "المستوى الأول", bg: "var(--sem1)", total: 15, courses: [
       { code: "0212ثقف-2", name: "الوسطية والاعتدال", credit: 2, prereq: null },
@@ -610,54 +640,60 @@
     ] },
     { id: "sem2", name: "الفصل الدراسي الثاني", level: "المستوى الثاني", bg: "var(--sem2)", total: 15, courses: [
       { code: "0221عرب-2", name: "مهارات اللغة العربية", credit: 2, prereq: null },
-      { code: "0292نجل-2", name: "لغة إنجليزية متخصصة", credit: 2, prereq: "0522نجل5 – اللغة الإنجليزية المكثفة" },
+      { code: "0292نجل-2", name: "لغة إنجليزية متخصصة", credit: 2, prereq: { code: "0522نجل-5", name: "اللغة الإنجليزية المكثفة", type: "سابق" } },
       { code: "0381ريض-3", name: "تفاضل وتكامل 1", credit: 3, prereq: null },
       { code: "0384ريض-3", name: "إحصاء واحتمالات", credit: 3, prereq: null },
-      { code: "1312عال-3", name: "مقدمة في البرمجة", credit: 3, prereq: "1311عال3 – حل المشاكل والبرمجة" },
+      { code: "1312عال-3", name: "مقدمة في البرمجة", credit: 3, prereq: { code: "1311عال-3", name: "حل المشاكل والبرمجة", type: "سابق" } },
       { code: "2261نال-2", name: "التواصل العلمي", credit: 2, prereq: null }
     ] },
     { id: "sem3", name: "الفصل الدراسي الثالث", level: "المستوى الثالث", bg: "var(--sem3)", total: 18, courses: [
-      { code: "0382ريض-3", name: "تفاضل وتكامل 2", credit: 3, prereq: "0381ريض3 – تفاضل وتكامل 1" },
+      { code: "0382ريض-3", name: "تفاضل وتكامل 2", credit: 3, prereq: { code: "0381ريض-3", name: "تفاضل وتكامل 1", type: "سابق" } },
       { code: "1308فيز-3", name: "مبادئ الفيزياء", credit: 3, prereq: null },
-      { code: "2222عال-2", name: "الرياضيات المتقطعة", credit: 2, prereq: "0384ريض3 – إحصاء واحتمالات" },
-      { code: "2321عال-3", name: "معمارية وتنظيم الحاسبات", credit: 3, prereq: "1311عال3 – حل المشاكل والبرمجة" },
+      { code: "2222عال-2", name: "الرياضيات المتقطعة", credit: 2, prereq: { code: "0384ريض-3", name: "إحصاء واحتمالات", type: "سابق" } },
+      { code: "2321عال-3", name: "معمارية وتنظيم الحاسبات", credit: 3, prereq: { code: "1311عال-3", name: "حل المشاكل والبرمجة", type: "سابق" } },
       { code: "2321نال-3", name: "نظم إدارة قواعد البيانات", credit: 3, prereq: null },
-      { code: "2413عال-4", name: "البرمجة كائنية التوجه", credit: 4, prereq: "1312عال3 – مقدمة في البرمجة" }
+      { code: "2413عال-4", name: "البرمجة كائنية التوجه", credit: 4, prereq: { code: "1312عال-3", name: "مقدمة في البرمجة", type: "سابق" } }
     ] },
     { id: "sem4", name: "الفصل الدراسي الرابع", level: "المستوى الرابع", bg: "var(--sem4)", total: 21, courses: [
       { code: "2224عال-2", name: "بحوث العمليات", credit: 2, prereq: null },
-      { code: "2314عال-3", name: "البرمجة المتقدمة", credit: 3, prereq: "2413عال4 – البرمجة كائنية التوجه" },
-      { code: "2323عال-3", name: "نظم التشغيل", credit: 3, prereq: "2321عال3 – معمارية وتنظيم الحاسبات" },
-      { code: "2341عال-3", name: "هندسة البرمجيات", credit: 3, prereq: "2413عال4 – البرمجة كائنية التوجه" },
-      { code: "2431عال-4", name: "خوارزميات وهياكل البيانات", credit: 4, prereq: "2413عال4 – البرمجة كائنية التوجه" },
-      { code: "2461عال-4", name: "شبكات الحاسب", credit: 4, prereq: "2413عال4 – البرمجة كائنية التوجه" },
+      { code: "2314عال-3", name: "البرمجة المتقدمة", credit: 3, prereq: { code: "2413عال-4", name: "البرمجة كائنية التوجه", type: "سابق" } },
+      { code: "2323عال-3", name: "نظم التشغيل", credit: 3, prereq: { code: "2321عال-3", name: "معمارية وتنظيم الحاسبات", type: "سابق" } },
+      { code: "2341عال-3", name: "هندسة البرمجيات", credit: 3, prereq: { code: "2413عال-4", name: "البرمجة كائنية التوجه", type: "سابق" } },
+      { code: "2431عال-4", name: "خوارزميات وهياكل البيانات", credit: 4, prereq: { code: "2413عال-4", name: "البرمجة كائنية التوجه", type: "سابق" } },
+      { code: "2461عال-4", name: "شبكات الحاسب", credit: 4, prereq: { code: "2413عال-4", name: "البرمجة كائنية التوجه", type: "سابق" } },
       { code: "4256نال-2", name: "أخلاقيات الحوسبة", credit: 2, prereq: null }
     ] },
     { id: "sem5", name: "الفصل الدراسي الخامس", level: "المستوى الخامس", bg: "var(--sem5)", total: 19, courses: [
       { code: "1309كيم-3", name: "كيمياء", credit: 3, prereq: null },
       { code: "3226عال-2", name: "الابتكار التقني", credit: 2, prereq: null },
-      { code: "3251عال-2", name: "الذكاء الاصطناعي", credit: 2, prereq: "2431عال4 – خوارزميات وهياكل البيانات" },
-      { code: "3342عال-3", name: "هندسة الويب", credit: 3, prereq: "2314عال3 – البرمجة المتقدمة" },
-      { code: "3352عال-3", name: "تعلم الآلة", credit: 3, prereq: "0384ريض3 – إحصاء واحتمالات" },
-      { code: "3362عال-3", name: "أمن الحاسب والشبكات 1", credit: 3, prereq: "2461عال4 – شبكات الحاسب" },
-      { code: "3371عال-3", name: "تصميم وتطوير الألعاب", credit: 3, prereq: "2413عال4 – البرمجة كائنية التوجه" }
+      { code: "3251عال-2", name: "الذكاء الاصطناعي", credit: 2, prereq: { code: "2431عال-4", name: "خوارزميات وهياكل البيانات", type: "سابق" } },
+      { code: "3342عال-3", name: "هندسة الويب", credit: 3, prereq: { code: "2314عال-3", name: "البرمجة المتقدمة", type: "سابق" } },
+      { code: "3352عال-3", name: "تعلم الآلة", credit: 3, prereq: { code: "0384ريض-3", name: "إحصاء واحتمالات", type: "سابق" } },
+      { code: "3362عال-3", name: "أمن الحاسب والشبكات 1", credit: 3, prereq: { code: "2461عال-4", name: "شبكات الحاسب", type: "سابق" } },
+      { code: "3371عال-3", name: "تصميم وتطوير الألعاب", credit: 3, prereq: { code: "2413عال-4", name: "البرمجة كائنية التوجه", type: "سابق" } }
     ] },
-    { id: "sem6", name: "الفصل الدراسي السادس", level: "المستوى السادس", bg: "var(--sem6)", total: 9, courses: [
-      { code: "3325عال-3", name: "الحوسبة المتوازية والموزعة", credit: 3, prereq: "2323عال3 – نظم التشغيل" },
-      { code: "3332عال-3", name: "تصميم وتحليل الخوارزميات", credit: 3, prereq: "2431عال4 – خوارزميات وهياكل البيانات" },
-      { code: "3343عال-3", name: "إدارة مشاريع البرمجيات", credit: 3, prereq: "2341عال3 – هندسة البرمجيات" }
+    { id: "sem6", name: "الفصل الدراسي السادس", level: "المستوى السادس", bg: "var(--sem6)", total: 18, courses: [
+      { code: "3325عال-3", name: "الحوسبة المتوازية والموزعة", credit: 3, prereq: { code: "2323عال-3", name: "نظم التشغيل", type: "سابق" } },
+      { code: "3332عال-3", name: "تصميم وتحليل الخوارزميات", credit: 3, prereq: { code: "2431عال-4", name: "خوارزميات وهياكل البيانات", type: "سابق" } },
+      { code: "3343عال-3", name: "إدارة مشاريع البرمجيات", credit: 3, prereq: { code: "2341عال-3", name: "هندسة البرمجيات", type: "سابق" } },
+      { code: "3353عال-3", name: "التعلم العميق", credit: 3, prereq: { code: "3352عال-3", name: "تعلم الآلة", type: "سابق" } },
+      { code: "3354عال-3", name: "تقنيات ناشئة في الذكاء الاصطناعي", credit: 3, prereq: { code: "3251عال-2", name: "الذكاء الاصطناعي", type: "سابق" } },
+      { code: "3355عال-3", name: "الرؤية بالحاسب", credit: 3, prereq: { code: "0383ريض-3", name: "الجبر الخطي", type: "سابق" } }
     ] },
-    { id: "sem7", name: "الفصل الدراسي السابع", level: "المستوى السابع", bg: "var(--sem7)", total: 13, courses: [
+    { id: "sem7", name: "الفصل الدراسي السابع", level: "المستوى السابع", bg: "var(--sem7)", total: 22, courses: [
       { code: "0401مهر-4", name: "مهارات الإعداد الوظيفي (تدريب 1)", credit: 4, prereq: null },
-      { code: "4327عال-3", name: "المترجمات", credit: 3, prereq: "2314عال3 – البرمجة المتقدمة" },
-      { code: "4342هال-3", name: "إنترنت الأشياء", credit: 3, prereq: "3362عال3 – أمن الحاسب والشبكات 1" },
-      { code: "4381عال-3", name: "مشروع", credit: 3, prereq: "3343عال3 – إدارة مشاريع البرمجيات" }
+      { code: "4327عال-3", name: "المترجمات", credit: 3, prereq: { code: "2314عال-3", name: "البرمجة المتقدمة", type: "سابق" } },
+      { code: "4342هال-3", name: "إنترنت الأشياء", credit: 3, prereq: { code: "3362عال-3", name: "أمن الحاسب والشبكات 1", type: "سابق" } },
+      { code: "4356عال-3", name: "تطبيقات الذكاء الاصطناعي", credit: 3, prereq: { code: "3353عال-3", name: "التعلم العميق", type: "سابق" } },
+      { code: "4357عال-3", name: "معالجة اللغات الطبيعية", credit: 3, prereq: { code: "3353عال-3", name: "التعلم العميق", type: "سابق" } },
+      { code: "4358عال-3", name: "وكيل مستقل متنقل", credit: 3, prereq: { code: "3355عال-3", name: "الرؤية بالحاسب", type: "سابق" } },
+      { code: "4381عال-3", name: "مشروع", credit: 3, prereq: { code: "3343عال-3", name: "إدارة مشاريع البرمجيات", type: "سابق" } }
     ] },
     { id: "sem8", name: "الفصل الدراسي الثامن", level: "المستوى الثامن", bg: "var(--sem8)", total: 8, courses: [
-      { code: "4882عال-8", name: "تدريب تعاوني", credit: 8, prereq: "0401مهر4 – مهارات الإعداد الوظيفي" }
+      { code: "4882عال-8", name: "تدريب تعاوني", credit: 8, prereq: { code: "0401مهر-4", name: "مهارات الإعداد الوظيفي (تدريب 1)", type: "سابق" } }
     ] }
   ];
-  
+
   const electivesList = [
     { code: "0211ثقف-2", name: "الأخلاق والقيم", credit: 2 },
     { code: "0213ثقف-2", name: "الحقوق", credit: 2 },
@@ -671,33 +707,44 @@
     { code: "0281صحة-2", name: "الوعي الصحي", credit: 2 }
   ];
 
-  function decodeBase64(base64) {
-  try {
-    const binary = atob(base64);
-    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-    return new TextDecoder('utf-8').decode(bytes);
-  } catch (error) {
-    console.error("Invalid Base64 string:", error);
-    return null;
+  // جميع مقررات الخطة (الإجبارية + الاختيارية) بحالة افتراضية: غير مكتملة
+  const defaultStatusMap = Object.fromEntries(
+    [...semestersData.flatMap(sem => sem.courses), ...electivesList].map(course => [course.code, "NOT_TAKEN"])
+  );
+
+  let currentStatusMap = { ...defaultStatusMap };
+  const arabicNumbers = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"];
+
+  function getStatusText(status) {
+    if (status === 'TAKEN') return '✓ مكتمل';
+    if (status === 'TAKEN_NOW') return '🟡 جاري';
+    return '⏳ غير مكتمل';
   }
-}
-  
-  const urlParams = new URLSearchParams(window.location.search);
-  const JsonC = urlParams.get("JsonC");
-  
-  if (JsonC) {
-    const decoded = decodeBase64(JsonC);
-  
-    if (decoded !== null) {
-      document.getElementById("jsonInput").value = decoded;
-      applyJsonStatus();
-    }
+  function getStatusClass(status) {
+    if (status === 'TAKEN') return 'status-taken';
+    if (status === 'TAKEN_NOW') return 'status-now';
+    return 'status-not';
   }
-  
+
+  function renderPrereq(prereq) {
+    if (!prereq) return `<span class="td-prereq none">–</span>`;
+    return `<span class="td-prereq"><span class="prereq-code">${prereq.code}</span> – ${prereq.name} <span class="prereq-type">(${prereq.type || 'سابق'})</span></span>`;
+  }
+
+  function updateStats() {
+    const compulsoryCourses = semestersData.flatMap(sem => sem.courses);
+    const compulsoryHours = compulsoryCourses.reduce((sum, course) => sum + course.credit, 0);
+    document.getElementById('stat-semesters').textContent = semestersData.length;
+    document.getElementById('stat-courses').textContent = compulsoryCourses.length;
+    document.getElementById('stat-compulsory-hours').textContent = compulsoryHours;
+    document.getElementById('stat-other-hours').textContent = planInfo.requiredElectiveHours + planInfo.freeHours;
+    document.getElementById('stat-electives').textContent = electivesList.length;
+  }
+
   function renderAll() {
     const container = document.getElementById('dynamic-semesters');
     container.innerHTML = '';
-    for (let sem of semestersData) {
+    semestersData.forEach((sem, semIndex) => {
       const semDiv = document.createElement('div');
       semDiv.className = 'sem-wrap';
       const semCard = document.createElement('div');
@@ -707,27 +754,28 @@
       header.className = 'sem-header';
       header.style.background = sem.bg;
       header.setAttribute('onclick', `window.toggle('${sem.id}')`);
-      const semNum = sem.id === 'sem1' ? '١' : sem.id === 'sem2' ? '٢' : sem.id === 'sem3' ? '٣' : sem.id === 'sem4' ? '٤' : sem.id === 'sem5' ? '٥' : sem.id === 'sem6' ? '٦' : sem.id === 'sem7' ? '٧' : '٨';
+      const semNum = arabicNumbers[semIndex] || (semIndex + 1);
       header.innerHTML = `<div class="sem-title-row"><div class="sem-num">${semNum}</div><div><div class="sem-name">${sem.name}</div><div class="sem-sub">${sem.level}</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="sem-credit-badge">${sem.total} ساعة</span><span class="sem-toggle">▼</span></div>`;
       const body = document.createElement('div');
       body.className = 'sem-body';
-      let tableHtml = `<table><thead><tr><th>#</th><th>رمز المقرر</th><th>اسم المقرر</th><th style="text-align:center">ساعات</th><th>المتطلب</th></tr></thead><tbody>`;
+      let tableHtml = `<div class="table-scroll"><table><thead><tr><th>#</th><th>رمز المقرر</th><th>اسم المقرر</th><th style="text-align:center">ساعات</th><th>المتطلب</th></tr></thead><tbody>`;
       sem.courses.forEach((course, idx) => {
         const status = currentStatusMap[course.code] || 'NOT_TAKEN';
         const statusClass = getStatusClass(status);
         const statusText = getStatusText(status);
-        const prereqHtml = course.prereq ? `<span class="td-prereq">${course.prereq}</span>` : `<span class="td-prereq none">–</span>`;
-        tableHtml += `<tr><td><span class="row-n">${idx+1}</span></td><td><span class="td-code" style="background:#eef3f8;">${course.code}</span></td><td class="td-name"><span class="status-badge ${statusClass}">${statusText}</span> ${course.name}</td><td class="td-credit">${course.credit}</td><td>${prereqHtml}</td></tr>`;
+        tableHtml += `<tr><td><span class="row-n">${idx + 1}</span></td><td><span class="td-code" style="background:#eef3f8;">${course.code}</span></td><td class="td-name"><span class="status-badge ${statusClass}">${statusText}</span> ${course.name}</td><td class="td-credit">${course.credit}</td><td>${renderPrereq(course.prereq)}</td></tr>`;
       });
-      tableHtml += `</tbody></table><div class="table-footer">المجموع: <span class="total-chip">${sem.total} ساعة</span></div>`;
+      tableHtml += `</tbody></table></div><div class="table-footer">المجموع: <span class="total-chip">${sem.total} ساعة</span></div>`;
       body.innerHTML = tableHtml;
       semCard.appendChild(header);
       semCard.appendChild(body);
       semDiv.appendChild(semCard);
       container.appendChild(semDiv);
-    }
+    });
+
     // electives
     const electivesContainer = document.getElementById('electives-container');
+    const offeredHours = electivesList.reduce((sum, elec) => sum + elec.credit, 0);
     let gridHtml = `<div class="elec-grid">`;
     for (let elec of electivesList) {
       const status = currentStatusMap[elec.code] || 'NOT_TAKEN';
@@ -735,48 +783,81 @@
       const statusText = getStatusText(status);
       gridHtml += `<div class="elec-item"><div><div class="elec-name"><span class="status-badge ${statusClass}" style="margin-left:0;">${statusText}</span> ${elec.name}</div><div class="elec-code">${elec.code}</div></div><span class="elec-hr">${elec.credit} س</span></div>`;
     }
-    gridHtml += `</div><div class="elec-note">⚠️ المجموع المتاح 20 ساعة – يُلزم الطالب بانتخاب <strong>2 ساعة فقط</strong> (الحالة تعكس الاختيار الشخصي)</div>`;
+    gridHtml += `</div><div class="elec-note">⚠️ المجموع المتاح ${offeredHours} ساعة – يُلزم الطالب بانتخاب <strong>${planInfo.requiredElectiveHours} ساعة فقط</strong> (مقرر واحد، والحالة تعكس الاختيار الشخصي)</div>`;
     electivesContainer.innerHTML = gridHtml;
+
+    updateStats();
   }
-  
+
   function applyJsonStatus() {
     try {
-      const raw = document.getElementById('jsonInput').value;
-      let parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) throw new Error("يجب أن يكون المدخل مصفوفة");
+      const raw = document.getElementById('jsonInput').value.trim();
+      if (!raw) throw new Error("حقل الإدخال فارغ");
+      const parsed = JSON.parse(raw);
+      const validStatuses = ['TAKEN', 'TAKEN_NOW', 'NOT_TAKEN'];
       const newMap = {};
-      for (let item of parsed) {
-        if (item.courseCode && (item.status === 'TAKEN' || item.status === 'TAKEN_NOW' || item.status === 'NOT_TAKEN')) {
-          newMap[item.courseCode] = item.status;
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (item && typeof item.courseCode === 'string' && validStatuses.includes(item.status)) {
+            newMap[item.courseCode] = item.status;
+          }
         }
+      } else if (parsed && typeof parsed === 'object') {
+        for (const [code, status] of Object.entries(parsed)) {
+          if (validStatuses.includes(status)) newMap[code] = status;
+        }
+      } else {
+        throw new Error("يجب أن يكون المدخل مصفوفة أو كائنًا");
       }
       if (Object.keys(newMap).length === 0) throw new Error("لم يتم العثور على بيانات صالحة");
       currentStatusMap = { ...defaultStatusMap, ...newMap };
       renderAll();
-    } catch(e) {
+    } catch (e) {
       alert("خطأ في JSON: " + e.message);
     }
   }
-  
+
   function resetToDefault() {
     currentStatusMap = { ...defaultStatusMap };
     renderAll();
     document.getElementById('jsonInput').value = "";
   }
-  
-  
+
+  function decodeBase64(base64) {
+    try {
+      const binary = atob(base64);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    } catch (error) {
+      console.error("Invalid Base64 string:", error);
+      return null;
+    }
+  }
+
   window.toggle = function(id) {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('collapsed');
   };
   window.toggleInputPanel = function() {
     const content = document.getElementById('panelContent');
-    if (content.style.display === 'none') content.style.display = 'block';
-    else content.style.display = 'none';
+    const willShow = content.style.display === 'none';
+    content.style.display = willShow ? 'block' : 'none';
   };
-  
+
+  // التشغيل الأولي
   renderAll();
   document.getElementById('panelContent').style.display = 'none';
+
+  // دعم رابط يحتوي على حالة المقررات بصيغة Base64: ?JsonC=...
+  const urlParams = new URLSearchParams(window.location.search);
+  const JsonC = urlParams.get("JsonC");
+  if (JsonC) {
+    const decoded = decodeBase64(JsonC);
+    if (decoded !== null) {
+      document.getElementById("jsonInput").value = decoded;
+      applyJsonStatus();
+    }
+  }
 </script>
 </body>
 </html>
